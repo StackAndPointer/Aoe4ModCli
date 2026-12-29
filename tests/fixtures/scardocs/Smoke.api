@@ -1,0 +1,3 @@
+# Synthetic completion data for the smoke test.
+Setup_GetWinConditionOptions() RETURNS: table => Fixture function.
+GE_ConstructionComplete Fixture event constant.

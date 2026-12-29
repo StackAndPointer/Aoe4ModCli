@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "instance": "weapon\\races\\common\\melee\\weapon_spearman_1",
+      "variant": "default",
+      "field": "weapon_bag\\damage\\max",
+      "expected": 7,
+      "value": 9.5
+    }
+  ]
+}

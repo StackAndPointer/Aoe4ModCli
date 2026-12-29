@@ -1,0 +1,21 @@
+# Keep generated mod projects, query snapshots, and builds under artifacts/.
+/artifacts/
+/designs/
+/官方调整包教程.txt
+/官方游戏模式教程.txt
+.aoe4-tuning-*/
+*.aoe4mod
+*.sga
+*.log
+
+# .NET build outputs and local IDE state
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+*.suo
+*.exe
+*.exe.config
+*.dll
+*.pdb
