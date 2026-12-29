@@ -1,11 +1,14 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string] $GameDirectory = 'E:\DATA\steam\steamapps\common\Age of Empires IV',
+    [string] $GameDirectory,
     [switch] $BuildOnly
 )
 $ErrorActionPreference = 'Stop'
 if (!$BuildOnly) {
+    if ([string]::IsNullOrWhiteSpace($GameDirectory)) {
+        throw 'Pass -GameDirectory with the game installation directory, or use -BuildOnly.'
+    }
     $GameDirectory = (Resolve-Path -LiteralPath $GameDirectory).ProviderPath
     foreach ($name in 'EssenceEditor.exe', 'Essence.Editor.Bridge.dll', 'Essence.Editor.Core.dll',
         'Essence.Editor.Attributes.dll', 'Essence.Editor.Localization.dll', 'Essence.Editor.Localization.Core.dll', 'Essence.Editor.Modding.dll',

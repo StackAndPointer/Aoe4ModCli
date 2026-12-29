@@ -8,13 +8,14 @@ For map development, install [StackAndPointer/AoE4MapCLI](https://github.com/Sta
 
 Download the `win-x64.zip` asset and its `.sha256` file from [GitHub Releases](https://github.com/StackAndPointer/Aoe4ModCli/releases). Compare the ZIP's `Get-FileHash -Algorithm SHA256` result with the checksum file. Extract the archive and place `Aoe4ModCli.exe` and `Aoe4ModCli.exe.config` next to the installed `EssenceEditor.exe` in the Age of Empires IV game directory. Leave the editor files in place; the release does not ship them.
 
-To build from source, run `build-deploy.ps1` with PowerShell 7. Pass `-GameDirectory` with your Age of Empires IV installation directory, or use `-BuildOnly` to build without deploying. The default directory is `E:\DATA\steam\steamapps\common\Age of Empires IV`. Building requires a .NET SDK and the .NET Framework 4.7.2 targeting pack. The script builds only the CLI and deploys its EXE and config; it neither builds nor replaces the editor.
+To build from source, run `build-deploy.ps1` with PowerShell 7. Pass `-GameDirectory` with your Age of Empires IV installation directory to deploy, or use `-BuildOnly` to build without deploying. Building requires a .NET SDK and the .NET Framework 4.7.2 targeting pack. The script builds only the CLI and deploys its EXE and config; it neither builds nor replaces the editor.
 
 ## Tuning Packs
 
 ```powershell
-$cli = 'E:\DATA\steam\steamapps\common\Age of Empires IV\Aoe4ModCli.exe'
 # Run from the repository root. Use output directories that do not yet exist.
+$gameDirectory = Read-Host 'Enter the Age of Empires IV installation directory without quotes'
+$cli = Join-Path $gameDirectory 'Aoe4ModCli.exe'
 $plan = Join-Path $PWD 'examples/spearman.json'
 $source = Join-Path $env:TEMP 'MyTuningSource'
 $edited = Join-Path $env:TEMP 'MyTuningEdited'
@@ -51,7 +52,7 @@ Put related queries in one UTF-8 JSON file to run them in a single process:
 ```
 
 ```powershell
-$commandsPath = 'C:\Mods\commands.json' # The JSON file above.
+$commandsPath = Join-Path $PWD 'commands.json' # The JSON file above.
 $resultsPath = Join-Path $env:TEMP 'aoe4-results.jsonl'
 $logPath = Join-Path $env:TEMP 'aoe4-editor.log'
 & $cli batch $commandsPath 1> $resultsPath 2> $logPath
@@ -76,7 +77,7 @@ Results go to stdout as JSON; progress and errors go to stderr. Exit code `0` me
 ## Game Modes and SCAR
 
 ```powershell
-$mode = 'C:\Mods\MyMode\MyMode.aoe4mod'
+$mode = Read-Host 'Enter the path to your saved game-mode .aoe4mod file without quotes'
 & $cli scar-api Rule_AddInterval --exact
 & $cli scar-api GE_ --kind constant --limit 20
 & $cli scar-api Setup_GetWinConditionOptions --exact
@@ -104,7 +105,7 @@ The CLI supports tuning packs with one `override_instances` overlay. It inspects
 - `tests/smoke.ps1` checks project creation, dry runs, edits, fresh-process readback, and unchanged source files. Pass `-WithBuild` to verify preview and archive output too.
 - `tests/compose-smoke.ps1` checks independent PBG IDs, preserved stock IDs, list references, new localized text, and retained stock text.
 
-Close the editor and game before running tests that start the Bridge. The smoke tests write their projects to temporary directories.
+For tests against an installed game, pass `-GameDirectory` with the directory containing the deployed CLI and Content Editor. Close the editor and game before running tests that start the Bridge. The smoke tests write their projects to temporary directories.
 
 GitHub Actions builds and runs the headless query smoke tests for pull requests and pushes to `main`. To run the same tests without an installed game:
 

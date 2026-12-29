@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string] $GameDirectory = 'E:\DATA\steam\steamapps\common\Age of Empires IV',
+    [Parameter(Mandatory)] [string] $GameDirectory,
     [ValidateRange(60, 1800)] [int] $TimeoutSeconds = 420,
     [switch] $WithBuild
 )

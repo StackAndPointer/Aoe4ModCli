@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string] $GameDirectory = 'E:\DATA\steam\steamapps\common\Age of Empires IV',
+    [Parameter(Mandatory)] [string] $GameDirectory,
     [switch] $QueriesOnly,
     [switch] $UseFixture
 )
